@@ -1,0 +1,88 @@
+{
+  "name": "devgear",
+  "displayName": "DevGear - All-in-One Developer Toolbox",
+  "description": "40+ built-in developer tools: JSON/YAML/SQL formatter, Base64, timestamp, UUID, hash, regex, cron, JWT, color converter, cheatsheets and more. All offline, all free.",
+  "version": "1.0.0",
+  "publisher": "peterAndzeze",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/peterAndzeze/devgear-vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters"
+  ],
+  "keywords": [
+    "developer tools",
+    "json formatter",
+    "base64",
+    "uuid",
+    "timestamp",
+    "hash",
+    "regex",
+    "cron",
+    "jwt",
+    "toolbox",
+    "devtools",
+    "cheatsheet"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "devgear.open",
+        "title": "DevGear: Open Toolbox",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "devgear.openTool",
+        "title": "DevGear: Open Specific Tool"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "devgear.open",
+        "key": "ctrl+shift+d",
+        "mac": "cmd+shift+d"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devgear",
+          "title": "DevGear",
+          "icon": "$(tools)"
+        }
+      ]
+    },
+    "views": {
+      "devgear": [
+        {
+          "type": "webview",
+          "id": "devgear.sidebar",
+          "name": "DevGear"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build:web": "cd web-ui && npm install && npm run build",
+    "build:ext": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "build": "npm run build:web && npm run build:ext",
+    "watch": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --watch",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.3"
+  }
+}

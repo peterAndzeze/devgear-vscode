@@ -1,0 +1,14 @@
+.vscode/**
+src/**
+web-ui/src/**
+web-ui/node_modules/**
+web-ui/package-lock.json
+web-ui/tsconfig.json
+web-ui/vite.config.ts
+web-ui/index.html
+node_modules/**
+.gitignore
+tsconfig.json
+*.map
+**/*.ts
+!dist/**
